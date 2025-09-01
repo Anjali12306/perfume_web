@@ -35,7 +35,7 @@ pipeline {
         stage('Deploy to Kubernetes') {
             steps {
                 script {
-                    bat "kubectl apply -f k8s/deployment.yaml"
+                    bat "kubectl apply -f k8s/deployment.yaml --validate=false" 
                     bat "kubectl rollout status deployment/perfume-web --timeout=2m"
                 }
             }
